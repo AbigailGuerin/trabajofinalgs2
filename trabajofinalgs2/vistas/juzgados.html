@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestión de Juzgados - Estudio Jurídico MyC</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Fuente -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap">
+
+    <style>
+        :root {
+            --primario: #4074af;
+            --primario-hover: #2d6399;
+            --fondo1: #c1cbda9a;
+            --fondo2: #265891;
+            --blanco: #ffffff;
+            --texto: #1a1a1a;
+            --sombra: rgba(0, 0, 0, 0.18);
+        }
+
+        /* === ESTÉTICA GLOBAL === */
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, var(--fondo1), var(--fondo2));
+            background-attachment: fixed;
+            min-height: 100vh;
+            margin: 0;
+            color: var(--texto);
+        }
+
+        /* === NAVBAR === */
+        .navbar {
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 4px 10px var(--sombra);
+        }
+
+        .navbar-brand {
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: var(--blanco) !important;
+        }
+
+        .nav-link {
+            font-weight: 600;
+            color: rgba(255, 255, 255, 0.9) !important;
+            margin: 0 10px;
+        }
+
+        .nav-link.active {
+            border-bottom: 2px solid var(--blanco);
+        }
+
+        /* === PANEL PRINCIPAL === */
+        .container-panel {
+            background: rgba(255, 255, 255, 0.3);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-radius: 20px;
+            padding: 2.5rem;
+            margin-top: 3rem;
+            margin-bottom: 3rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        h1 {
+            font-weight: 700;
+            color: #fff;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        /* === BOTONES === */
+        #btnNuevoJuzgado,
+        .btn-primary {
+            background-color: var(--primario);
+            border: none;
+            font-weight: 700;
+            border-radius: 50px;
+            padding: 12px 28px;
+            color: white;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        #btnNuevoJuzgado:hover,
+        .btn-primary:hover {
+            background-color: var(--primario-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+            color: white;
+        }
+
+        /* === TABLA === */
+        .table-responsive {
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+            background: rgba(255, 255, 255, 0.5);
+        }
+
+        .table {
+            margin-bottom: 0;
+            background: transparent;
+        }
+
+        .table thead {
+            background: var(--primario);
+            color: var(--blanco);
+        }
+
+        .table thead th {
+            border: none;
+            padding: 18px;
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+        }
+
+        .table tbody tr {
+            transition: all 0.2s;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .table tbody tr:hover {
+            background: rgba(255, 255, 255, 0.4);
+            transform: scale(1.002);
+        }
+
+        .table td {
+            padding: 16px 18px;
+            color: #333;
+            font-weight: 500;
+        }
+
+        /* Estilos para los botones de opciones generados por JS */
+        .btn-editar,
+        .btn-eliminar,
+        .btn-gestionar {
+            border-radius: 10px;
+            padding: 6px 14px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            transition: all 0.2s;
+            margin: 0 2px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .btn-editar {
+            border: 2px solid var(--primario);
+            color: var(--primario);
+            background: transparent;
+        }
+
+        .btn-editar:hover {
+            background: var(--primario);
+            color: white;
+            transform: scale(1.05);
+        }
+
+        .btn-eliminar {
+            border: 2px solid #d9534f;
+            color: #d9534f;
+            background: transparent;
+        }
+
+        .btn-eliminar:hover {
+            background: #d9534f;
+            color: white;
+            transform: scale(1.05);
+        }
+
+        /* === MODAL === */
+        .modal-content {
+            border-radius: 20px;
+            border: none;
+            background: rgba(255, 255, 255, 0.98);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+        }
+
+        .modal-header {
+            background: var(--primario);
+            color: white;
+            border-top-left-radius: 20px;
+            border-top-right-radius: 20px;
+            padding: 1.5rem;
+        }
+
+        .form-control {
+            border-radius: 10px;
+            border: 1px solid #ddd;
+            padding: 10px 15px;
+        }
+
+        .form-control:focus {
+            box-shadow: 0 0 0 3px rgba(64, 116, 175, 0.25);
+            border-color: var(--primario);
+        }
+
+        label {
+            font-weight: 600;
+            font-size: 0.85rem;
+            margin-bottom: 5px;
+            color: #555;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="../index.html"><i class="fa-solid fa-scale-balanced me-2"></i> Estudio
+                Jurídico MyC</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="clientes.html">Clientes</a></li>
+                    <li class="nav-item"><a class="nav-link" href="expedientes.html">Expedientes</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="juzgados.html">Juzgados</a></li>
+                    <li class="nav-item"><a class="nav-link" href="usuarios.html">Usuarios</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- PANEL PRINCIPAL -->
+    <div class="container">
+        <div class="container-panel">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <div>
+                    <h1 class="mb-0 text-dark">Gestión de Juzgados</h1>
+                    <p class="text-muted">Directorio de sedes judiciales y autoridades correspondientes</p>
+                </div>
+                <button id="btnNuevoJuzgado">
+                    <i class="fas fa-plus me-2"></i> Nuevo Juzgado
+                </button>
+            </div>
+
+            <!-- TABLA -->
+            <div class="table-responsive">
+                <table class="table align-middle">
+                    <thead>
+                        <tr>
+                            <th>Número</th>
+                            <th>Nombre</th>
+                            <th>Juez a cargo</th>
+                            <th>Secretario</th>
+                            <th>Teléfono</th>
+                            <th class="text-end" style="min-width:180px;">Opciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tablaJuzgadosBody">
+                        <!-- Se llena mediante JS -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL -->
+    <div class="modal fade" id="modalJuzgado" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header border-0">
+                    <h5 id="modalJuzgadoLabel" class="modal-title">Datos del Juzgado</h5>
+                    <button class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <form id="formJuzgado">
+                        <input type="hidden" id="juzgadoId" name="id">
+
+                        <div class="mb-3">
+                            <label class="form-label">Número de Juzgado</label>
+                            <input type="text" class="form-control" id="nroJuzgado" name="nroJuzgado" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Nombre</label>
+                            <input type="text" class="form-control" id="nombreJuzgado" name="nombreJuzgado" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Juez a cargo</label>
+                            <input type="text" class="form-control" id="juezTram" name="juezTram">
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Secretario</label>
+                            <input type="text" class="form-control" id="secretario" name="secretario">
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Teléfono</label>
+                            <input type="text" class="form-control" id="telefono" name="telefono">
+                        </div>
+
+                        <div class="modal-footer border-0 px-0 mt-3">
+                            <button type="button" class="btn btn-light rounded-pill px-4"
+                                data-bs-dismiss="modal">Cerrar</button>
+                            <button type="submit" class="btn btn-primary px-5">Guardar Datos</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SCRIPTS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../controladores/auth-guard.js"></script>
+    <script src="../controladores/gestion-juzgados.js" type="module"></script>
+
+</body>
+
+</html>

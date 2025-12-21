@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+
+    <title>Gestión de Clientes - Estudio Jurídico MyC</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Iconos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Fuente -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap">
+
+    <style>
+        :root {
+            --primario: #4074af;
+            --primario-hover: #2d6399;
+            --fondo1: #c1cbda9a;
+            --fondo2: #265891;
+            --blanco: #ffffff;
+            --rojo: #ff0000;
+            --texto: #1a1a1a;
+            --sombra: rgba(0, 0, 0, 0.18);
+        }
+
+        /* === ESTÉTICA GLOBAL === */
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, var(--fondo1), var(--fondo2));
+            background-attachment: fixed;
+            min-height: 100vh;
+            margin: 0;
+            color: var(--texto);
+        }
+
+        /* === NAVBAR === */
+        .navbar {
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 4px 10px var(--sombra);
+        }
+
+        .navbar-brand {
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: var(--blanco) !important;
+        }
+
+        .nav-link {
+            font-weight: 600;
+            color: rgba(255, 255, 255, 0.9) !important;
+            margin: 0 10px;
+        }
+
+        .nav-link.active {
+            border-bottom: 2px solid var(--blanco);
+        }
+
+        /* === PANEL PRINCIPAL === */
+        .container-panel {
+            background: rgba(255, 255, 255, 0.3);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-radius: 20px;
+            padding: 2.5rem;
+            margin-top: 3rem;
+            margin-bottom: 3rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        h1 {
+            font-weight: 700;
+            color: #fff;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        /* === BOTONES === */
+        .btn-primary {
+            background-color: var(--primario);
+            border: none;
+            font-weight: 700;
+            border-radius: 50px;
+            padding: 12px 28px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primario-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+        }
+
+        /* === TABLA === */
+        .table-responsive {
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+            background: rgba(255, 255, 255, 0.5);
+        }
+
+        .table {
+            margin-bottom: 0;
+            background: transparent;
+        }
+
+        .table thead {
+            background: var(--primario);
+            color: var(--blanco);
+        }
+
+        .table thead th {
+            border: none;
+            padding: 18px;
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+        }
+
+        .table tbody tr {
+            transition: all 0.2s;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .table tbody tr:hover {
+            background: rgba(255, 255, 255, 0.4);
+            transform: scale(1.005);
+        }
+
+        .table td {
+            padding: 16px 18px;
+            color: #333;
+            font-weight: 500;
+        }
+
+        /* Estilos para los botones de opciones generados por JS */
+        .btn-editar,
+        .btn-eliminar,
+        .btn-gestionar {
+            border-radius: 10px;
+            padding: 6px 14px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            transition: all 0.2s;
+            margin: 0 2px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .btn-editar {
+            border: 2px solid var(--primario);
+            color: var(--primario);
+            background: transparent;
+        }
+
+        .btn-editar:hover {
+            background: var(--primario);
+            color: white;
+            transform: scale(1.05);
+        }
+
+        .btn-eliminar {
+            border: 2px solid #d9534f;
+            color: #d9534f;
+            background: transparent;
+        }
+
+        .btn-eliminar:hover {
+            background: #d9534f;
+            color: white;
+            transform: scale(1.05);
+        }
+
+        /* === MODAL === */
+        .modal-content {
+            border-radius: 20px;
+            border: none;
+            background: rgba(255, 255, 255, 0.98);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+        }
+
+        .modal-header {
+            background: var(--primario);
+            color: white;
+            border-top-left-radius: 20px;
+            border-top-right-radius: 20px;
+            padding: 1.5rem;
+        }
+
+        .form-control,
+        .form-select {
+            border-radius: 10px;
+            border: 1px solid #ddd;
+            padding: 10px 15px;
+        }
+
+        .form-control:focus {
+            box-shadow: 0 0 0 3px rgba(64, 116, 175, 0.25);
+            border-color: var(--primario);
+        }
+
+        label {
+            font-weight: 600;
+            font-size: 0.85rem;
+            margin-bottom: 5px;
+            color: #555;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="../index.html"><i class="fa-solid fa-scale-balanced me-2"></i> Estudio
+                Jurídico MyC</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link active" href="clientes.html">Clientes</a></li>
+                    <li class="nav-item"><a class="nav-link" href="expedientes.html">Expedientes</a></li>
+                    <li class="nav-item"><a class="nav-link" href="juzgados.html">Juzgados</a></li>
+                    <li class="nav-item"><a class="nav-link" href="usuarios.html">Usuarios</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- PANEL -->
+    <div class="container">
+        <div class="container-panel">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <div>
+                    <h1 class="mb-0 text-dark">Gestión de Clientes</h1>
+                    <p class="text-muted">Administración de la cartera de clientes del estudio</p>
+                </div>
+                <button id="btnNuevoCliente" class="btn btn-primary">
+                    <i class="fa-solid fa-user-plus me-2"></i> Nuevo Cliente
+                </button>
+            </div>
+
+            <!-- TABLA -->
+            <div class="table-responsive">
+                <table class="table align-middle">
+                    <thead>
+                        <tr>
+                            <th>Apellido</th>
+                            <th>Nombres</th>
+                            <th>DNI</th>
+                            <th>Teléfono</th>
+                            <th>Email</th>
+                            <th>Tipo de Persona</th>
+                            <th class="text-end">Opciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tablaClientesBody">
+                        <!-- Se llena mediante JS -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL -->
+    <div class="modal fade" id="modalCliente" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+
+                <div class="modal-header border-0">
+                    <h5 class="modal-title" id="modalClienteLabel">Datos del Cliente</h5>
+                    <button class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+
+                <div class="modal-body p-4">
+                    <form id="formCliente" enctype="multipart/form-data">
+                        <input type="hidden" id="clienteId" name="id">
+
+                        <div class="row g-3">
+                            <!-- COL 1 -->
+                            <div class="col-md-6">
+                                <div class="mb-2">
+                                    <label class="form-label">Tipo Persona</label>
+                                    <select class="form-select" id="tipoPersona" name="tipoPersona">
+                                        <option value="Persona Fisica">Persona Física</option>
+                                        <option value="Persona Juridica">Persona Jurídica</option>
+                                    </select>
+                                </div>
+
+                                <div class="mb-2">
+                                    <label class="form-label">Apellido</label>
+                                    <input type="text" class="form-control" id="apellido" name="apellido" required>
+                                </div>
+
+                                <div class="mb-2">
+                                    <label class="form-label">Nombres</label>
+                                    <input type="text" class="form-control" id="nombres" name="nombres">
+                                </div>
+
+                                <div class="mb-2">
+                                    <label class="form-label">DNI</label>
+                                    <input type="text" class="form-control" id="dni" name="dni" required>
+                                </div>
+
+                                <div class="mb-2">
+                                    <label class="form-label">Fecha Nacimiento</label>
+                                    <input type="date" class="form-control" id="fNacimiento" name="fNacimiento">
+                                </div>
+
+                                <div class="mb-2">
+                                    <label class="form-label">Fecha Alta</label>
+                                    <input type="date" class="form-control" id="fAlta" name="fAlta" required>
+                                </div>
+                            </div>
+
+                            <!-- COL 2 -->
+                            <div class="col-md-6">
+                                <div class="mb-2">
+                                    <label class="form-label">Domicilio</label>
+                                    <input type="text" class="form-control" id="domicilio" name="domicilio">
+                                </div>
+
+                                <div class="mb-2">
+                                    <label class="form-label">Localidad</label>
+                                    <input type="text" class="form-control" id="localidad" name="localidad">
+                                </div>
+
+                                <div class="mb-2">
+                                    <label class="form-label">Código Postal</label>
+                                    <input type="text" class="form-control" id="cpostal" name="cpostal">
+                                </div>
+
+                                <div class="mb-2">
+                                    <label class="form-label">Teléfono</label>
+                                    <input type="number" class="form-control" id="telefono" name="telefono">
+                                </div>
+
+                                <div class="mb-2">
+                                    <label class="form-label">Email</label>
+                                    <input type="text" class="form-control" id="email" name="email">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="modal-footer border-0 px-0 mt-4">
+                            <button type="button" class="btn btn-light rounded-pill px-4"
+                                data-bs-dismiss="modal">Cerrar</button>
+                            <button type="submit" class="btn btn-primary px-5">Guardar Cliente</button>
+                        </div>
+
+                    </form>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../controladores/auth-guard.js"></script>
+    <script src="../controladores/gestion-clientes.js" type="module"></script>
+
+    <script>
+        // Definimos la ruta base de tu proyecto
+        const baseURL = "/abigailgueringattino";
+
+        function logout() {
+            localStorage.removeItem("usuario_myc");
+            location.href = `${baseURL}/login.html`;
+        }
+    </script>
+
+</body>
+
+</html>
